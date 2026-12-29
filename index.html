@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إلى حبيبي.. مع بداية عام 2027</title>
+
+  <meta property="og:title" content="إلى حبيبي.. مع بداية عام 2027">
+  <meta property="og:description" content="إلى عامنا الثاني معاً • 2026 — 2027">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            amiri: ['Amiri', 'serif'],
+            ruqaa: ['Aref Ruqaa', 'serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background: radial-gradient(circle at top, #2a0d17 0%, #12090d 55%, #090507 100%);
+      color: #f6ecee;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+    }
+    .lock-box {
+      background: linear-gradient(145deg, rgba(110, 29, 51, 0.55), rgba(45, 13, 24, 0.85));
+      border: 1px solid rgba(244, 194, 206, 0.25);
+    }
+  </style>
+</head>
+<body class="font-tajawal antialiased selection:bg-rose-900 selection:text-white">
+  <main class="max-w-xl mx-auto px-4 py-10 space-y-8">
+
+    <header class="text-center space-y-3">
+      <p class="text-sm text-rose-200/80 tracking-wide">
+        إلى عامنا الثاني معاً • 2026 — 2027
+      </p>
+      <h1 class="font-amiri text-4xl sm:text-5xl font-bold leading-snug text-white">
+        وابتدأ عامٌ جديد... وأنتَ أجمل ما في أعوامي
+      </h1>
+      <p class="text-sm sm:text-base leading-relaxed text-stone-200/90 max-w-md mx-auto">
+        دخلنا عام ٢٠٢٦ معاً، وها نحن اليوم نخطو أولى خطواتنا نحو ٢٠٢٧... وقلبي يزداد يقيناً أنك المكان الأجمل لكل بداياتي.
+      </p>
+
+      <div class="pt-2 space-y-3">
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button id="yt-toggle-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm bg-rose-950/70 hover:bg-rose-900/80 border border-rose-200/25 text-rose-100 transition">
+            <span>♪</span>
+            <span>تشغيل: أحبك ليه أنا مدري</span>
+          </button>
+          <a href="https://youtu.be/ZpZWKGNl2g8?si=APl2AsMrlKjWRIaU" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs bg-black/35 hover:bg-black/55 border border-white/15 text-stone-200 transition">
+            فتح في يوتيوب ↗
+          </a>
+        </div>
+
+        <div id="yt-player-wrap" class="hidden rounded-2xl overflow-hidden border border-white/15 bg-black/50">
+          <iframe
+            id="yt-iframe"
+            class="w-full aspect-video"
+            src=""
+            title="عبدالمجيد عبدالله - أحبك ليه أنا مدري"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </header>
+
+    <section class="glass-card rounded-2xl p-5 space-y-4">
+      <h2 class="text-center text-base font-medium text-rose-100">
+        العد التنازلي لاستقبال عام ٢٠٢٧
+      </h2>
+
+      <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center" dir="ltr">
+        <div class="rounded-xl border border-white/10 bg-black/30 py-4 px-2">
+          <div id="days" class="font-bold text-2xl sm:text-3xl tabular-nums text-rose-100">00</div>
+          <div class="text-xs sm:text-sm text-stone-300 mt-1">يوم</div>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-black/30 py-4 px-2">
+          <div id="hours" class="font-bold text-2xl sm:text-3xl tabular-nums text-rose-100">00</div>
+          <div class="text-xs sm:text-sm text-stone-300 mt-1">ساعة</div>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-black/30 py-4 px-2">
+          <div id="minutes" class="font-bold text-2xl sm:text-3xl tabular-nums text-rose-100">00</div>
+          <div class="text-xs sm:text-sm text-stone-300 mt-1">دقيقة</div>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-black/30 py-4 px-2">
+          <div id="seconds" class="font-bold text-2xl sm:text-3xl tabular-nums text-rose-100">00</div>
+          <div class="text-xs sm:text-sm text-stone-300 mt-1">ثانية</div>
+        </div>
+      </div>
+
+      <p class="text-center font-ruqaa text-xl text-rose-200 pt-1">
+        كل عام وأنت أجمل أعوامي ✦ 2027
+      </p>
+    </section>
+
+    <section class="glass-card rounded-2xl p-5 space-y-4 text-center">
+      <div class="lock-box rounded-xl p-8 flex flex-col items-center justify-center gap-3">
+        <svg class="w-16 h-16 text-rose-200/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="4" y="10" width="16" height="11" rx="2.5"></rect>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+        </svg>
+        <p id="lock-status" class="text-sm text-rose-100/85">
+          الرسالة مغلقة حتى بداية 2027
+        </p>
+      </div>
+
+      <p id="unlock-note" class="text-sm text-stone-200">
+        تُفتح لك مع أول لحظة في عامنا الجديد
+      </p>
+
+      <div id="gift-letter" class="hidden text-right rounded-xl bg-black/30 border border-rose-200/20 p-5 space-y-3">
+        <p class="font-amiri text-2xl text-rose-200">يا أغلى بداياتي،</p>
+        <p class="leading-relaxed text-stone-100">
+          اكتبي هنا رسالتك الكاملة له مع بداية ٢٠٢٧، وبتظهر تلقائياً أول ما يدخل العام الجديد.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const targetDate = new Date('2027-01-01T00:00:00+03:00').getTime();
+
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+    const lockStatusEl = document.getElementById('lock-status');
+    const unlockNoteEl = document.getElementById('unlock-note');
+    const giftLetterEl = document.getElementById('gift-letter');
+
+    function pad(num) {
+      return String(Math.max(0, num)).padStart(2, '0');
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minutesEl.textContent = '00';
+        secondsEl.textContent = '00';
+        lockStatusEl.textContent = 'فُتحت الرسالة ✦ 2027';
+        unlockNoteEl.textContent = 'أهلاً بعامنا الجديد';
+        giftLetterEl.classList.remove('hidden');
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = pad(days);
+      hoursEl.textContent = pad(hours);
+      minutesEl.textContent = pad(minutes);
+      secondsEl.textContent = pad(seconds);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const ytBtn = document.getElementById('yt-toggle-btn');
+    const ytWrap = document.getElementById('yt-player-wrap');
+    const ytIframe = document.getElementById('yt-iframe');
+    const ytEmbedUrl = 'https://www.youtube.com/embed/ZpZWKGNl2g8?autoplay=1&rel=0';
+    let ytOpen = false;
+
+    ytBtn.addEventListener('click', () => {
+      ytOpen = !ytOpen;
+      if (ytOpen) {
+        ytWrap.classList.remove('hidden');
+        ytIframe.src = ytEmbedUrl;
+        ytBtn.innerHTML = '<span>❚❚</span><span>إخفاء المشغّل</span>';
+      } else {
+        ytIframe.src = '';
+        ytWrap.classList.add('hidden');
+        ytBtn.innerHTML = '<span>♪</span><span>تشغيل: أحبك ليه أنا مدري</span>';
+      }
+    });
+  </script>
+</body>
+</html>
