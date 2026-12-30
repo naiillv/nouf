@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى حبيبي.. مع بداية عام 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0e0b16;
+      --bg-card: #151221;
+      --gold: #c9a96e;
+      --gold-soft: rgba(201, 169, 110, 0.35);
+      --burgundy: #4a1c28;
+      --burgundy-light: #6b2638;
+      --text-main: #f5efe6;
+      --text-muted: #b8b0a6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top center, #261321 0%, var(--bg-dark) 55%, #09070e 100%);
+      color: var(--text-main);
+      font-family: 'Tajawal', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 32px 16px 60px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* نقاط ذهبية خفيفة في الخلفية */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 18%, rgba(201, 169, 110, 0.5), transparent),
+        radial-gradient(1px 1px at 78% 12%, rgba(255, 255, 255, 0.4), transparent),
+        radial-gradient(1.5px 1.5px at 85% 42%, rgba(201, 169, 110, 0.4), transparent),
+        radial-gradient(1px 1px at 22% 68%, rgba(255, 255, 255, 0.35), transparent),
+        radial-gradient(1.5px 1.5px at 65% 84%, rgba(201, 169, 110, 0.45), transparent),
+        radial-gradient(1px 1px at 40% 35%, rgba(255, 255, 255, 0.25), transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      text-align: center;
+    }
+
+    /* الشارة العلوية */
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 22px;
+      border: 1px solid var(--gold-soft);
+      border-radius: 999px;
+      background: rgba(21, 18, 33, 0.65);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .top-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    /* العنوان الرئيسي */
+    .hero h1 {
+      font-family: 'Amiri', serif;
+      font-size: 2.3rem;
+      line-height: 1.45;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 1.02rem;
+      line-height: 1.85;
+      color: var(--text-muted);
+      padding: 0 8px;
+    }
+
+    /* قسم العد التنازلي */
+    .countdown-section {
+      width: 100%;
+    }
+
+    .countdown-title {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+
+    .time-box {
+      background: rgba(21, 18, 33, 0.85);
+      border: 1px solid var(--gold-soft);
+      border-radius: 16px;
+      padding: 16px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .time-num {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .time-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* شريط حالة الرسالة */
+    .status-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--burgundy) 0%, #3a1520 100%);
+      border: 1px solid rgba(201, 169, 110, 0.5);
+      color: #f3dfd5;
+      font-size: 0.98rem;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .status-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* البطاقات ذات الزوايا الذهبية */
+    .card {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(23, 20, 38, 0.95) 0%, rgba(16, 13, 26, 0.98) 100%);
+      border: 1px solid var(--gold-soft);
+      border-radius: 22px;
+      padding: 32px 24px;
+      position: relative;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--gold);
+      border-style: solid;
+      opacity: 0.7;
+    }
+    .corner.tl { top: 14px; left: 14px; border-width: 1.5px 0 0 1.5px; }
+    .corner.tr { top: 14px; right: 14px; border-width: 1.5px 1.5px 0 0; }
+    .corner.bl { bottom: 14px; left: 14px; border-width: 0 0 1.5px 1.5px; }
+    .corner.br { bottom: 14px; right: 14px; border-width: 0 1.5px 1.5px 0; }
+
+    .lock-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      color: #fff;
+    }
+
+    .letter-heading {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.75rem;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .locked-text {
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: var(--text-muted);
+    }
+
+    /* نص الرسالة عند الفتح */
+    #gift-letter {
+      display: none;
+      text-align: right;
+      font-family: 'Amiri', serif;
+      font-size: 1.18rem;
+      line-height: 2.1;
+      color: #f4eee4;
+      margin-top: 10px;
+    }
+
+    #gift-letter p {
+      margin-bottom: 16px;
+    }
+
+    #gift-letter .signature {
+      text-align: center;
+      color: var(--gold);
+      margin-top: 22px;
+      font-size: 1.22rem;
+    }
+
+    /* أسطوانة الفينيل */
+    .vinyl-wrap {
+      margin: 0 auto 22px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(
+        circle at center,
+        #18181c 0px,
+        #18181c 2px,
+        #0d0d10 3px,
+        #0d0d10 5px
+      );
+      border: 2px solid rgba(201, 169, 110, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+      transition: transform 0.3s ease;
+    }
+
+    .vinyl-wrap.spinning {
+      animation: spin 8s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-center {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vinyl-hole {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--bg-dark);
+    }
+
+    .music-kicker {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .music-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.85rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .music-desc {
+      font-size: 0.96rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .btn-listen {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--burgundy-light) 0%, var(--burgundy) 100%);
+      border: 1px solid var(--gold);
+      color: #f9efe2;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-listen:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .player-box {
+      display: none;
+      margin-top: 20px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--gold-soft);
+      background: #000;
+    }
+
+    .player-box.open {
+      display: block;
+    }
+
+    .player-box iframe {
+      width: 100%;
+      height: 200px;
+      border: 0;
+      display: block;
+    }
+
+    .yt-fallback {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--gold);
+      text-decoration: none;
+      opacity: 0.9;
+    }
+
+    /* التذييل */
+    .footer-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+      margin: 10px 0 4px;
+    }
+
+    .footer-years {
+      font-size: 1.25rem;
+      letter-spacing: 3px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .footer-years span.star {
+      color: var(--gold);
+      font-size: 0.95rem;
+    }
+
+    .footer-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- الشارة العلوية -->
+    <div class="top-pill">
+      <span class="dot"></span>
+      <span>إلى عامنا الثاني معاً • 2026 – 2027</span>
+      <span class="dot"></span>
+    </div>
+
+    <!-- العنوان -->
+    <header class="hero">
+      <h1>وابتدأ عامٌ جديد...<br />وأنتَ أجملُ ما في أعوامي</h1>
+      <p>دخلنا عام ٢٠٢٦ معاً، وها نحن اليوم نخطو أولى خطواتنا نحو ٢٠٢٧... وقلبي يزداد يقيناً أنك المكان الأجمل لكل بداياتي.</p>
+    </header>
+
+    <!-- العد التنازلي الأفقي -->
+    <section class="countdown-section">
+      <div class="countdown-title">العد التنازلي لاستقبال عام ٢٠٢٧</div>
+      <div class="countdown-grid">
+        <div class="time-box">
+          <div class="time-num" id="days">00</div>
+          <div class="time-label">يوم</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="hours">00</div>
+          <div class="time-label">ساعة</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="minutes">00</div>
+          <div class="time-label">دقيقة</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="seconds">00</div>
+          <div class="time-label">ثانية</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- شارة القفل -->
+    <div class="status-wrap">
+      <div class="status-pill" id="lock-status">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span id="lock-status-text">الرسالة مغلقة حتى بداية 2027</span>
+      </div>
+      <div class="status-note" id="unlock-note">تُفتح لك مع أول لحظة في عامنا الجديد</div>
+    </div>
+
+    <!-- بطاقة الرسالة المختومة -->
+    <section class="card">
+      <span class="corner tl"></span>
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
+      <span class="corner br"></span>
+
+      <div class="lock-circle" id="lock-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+
+      <h2 class="letter-heading">رسالةٌ مختومة للعام الجديد</h2>
+
+      <p class="locked-text" id="locked-placeholder">
+        كلماتٌ خُبّئت لك بعناية، ستُفتح لك تلقائياً حين تدقّ الساعة الثانية عشرة وتبدأ أول لحظة من عامنا الثاني معاً.
+      </p>
+
+      <!-- الرسالة الكاملة التي تُفتح تلقائياً في 2027 -->
+      <div id="gift-letter">
+        <p>يا أجمل من مرّ على عمري، ويا قصيدة ما تشبه أي قصيدة..</p>
+        <p>قبل لا تدق الساعة وتعلن بداية ٢٠٢٧، وقبل لا يمتلي الكون أصوات التهاني، حبيت تكون أول لحظة في سنتي الجديدة مكتوبة لك أنت، وباسمك أنت، وبصوت قلبي اللي ما عرف يهدى ولا يستقر إلا معك.</p>
+        <p>يقولون إن السنين تمرّ وتغيّر فينا أشياء كثيرة، لكني معك تعلمت إن فيه أشياء تكبر وما تتغيّر، تحلى وما تبهت، تزيد عمق وما يملّها القلب. منذ أول يوم جمعني فيك القدر، وصار للوقت طعم ثاني، وللمساءات لون أهدى، وللأغاني القديمة معنى ما كنت أفهمه قبل لا أحبك. صرت أنت اللحن اللي يرافق تفاصيلي، والسكون اللي أرجع له كل ما ضاقت الدنيا، والنجمة اللي مهما غابت الشمس تبقى تضوّي في سماي.</p>
+        <p>أحبك بطريقة ما تعرف الاستعجال ولا الصخب.. أحبك مثل اللي ينتظر الغيم في ليل صيف، ومثل اللي يحتفظ برسالة قديمة بين صفحات كتابه المفضل عشان ما تضيع. أحبك في ضحكتك العفوية، وفي هدؤك، وفي طريقتك اللي تخليني أحس إني أهم إنسانة على وجه الأرض بدون ما تبذل مجهود. أنت مو بس حبيبي، أنت الملاذ، والونس، والكتف اللي أستند عليه وأنا مغمضة عيوني وأنا واثقة إنه ما راح يميل.</p>
+        <p>مع بداية هذا العام الجديد، ما أطلب من الدنيا كثير.. أطلب بس إننا نبقى كذا، قريبين من بعض بنفس هذا الصدق، بنفس هذا الشغف، بنفس هذا الحنين اللي ما يبرد. أطلب إن أيامنا الجاية تكون أخف، وضحكاتنا أعلى، وأحلامنا اللي نحلم فيها سوا تصير حقيقة نعيشها يد بيد.</p>
+        <div class="signature">
+          كل عام وأنت أجمل أعوامي،<br />
+          وكل عام وأنت لقلبي الأمان والهوى،<br />
+          وكل سنة وأنا أختارك من جديد.. كأنها أول مرة.<br /><br />
+          دمت لي عمراً ما ينتهي، وحباً ما يشبهه حب.
+        </div>
+      </div>
+    </section>
+
+    <!-- بطاقة الإهداء الموسيقي -->
+    <section class="card">
+      <div class="vinyl-wrap" id="vinyl">
+        <div class="vinyl-center">
+          <div class="vinyl-hole"></div>
+        </div>
+      </div>
+      <div class="music-kicker">إهداء موسيقي</div>
+      <h2 class="music-title">أغنيةٌ تشبه هذه اللحظة</h2>
+      <p class="music-desc">أردتُ أن ترافقكَ هذه الأغنيةُ وأنتَ تقرأُ كلماتي، لتبقى ذكرى صوتيّةً لدخولنا عامنا الثاني معاً.</p>
+
+      <button class="btn-listen" id="toggle-music" type="button">
+        <span>◄</span>
+        <span id="btn-music-text">استمع إلى الأغنية</span>
+      </button>
+
+      <div class="player-box" id="player-box">
+        <iframe
+          id="yt-iframe"
+          src=""
+          title="عبدالمجيد عبدالله - احبك ليه انا مدري"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <a class="yt-fallback" href="https://youtu.be/ZpZWKGNl2g8?si=APl2AsMrlKjWRIaU" target="_blank" rel="noopener noreferrer">
+        فتح الأغنية في يوتيوب ↗
+      </a>
+    </section>
+
+    <!-- التذييل -->
+    <div class="footer-divider"></div>
+    <footer style="display:flex; flex-direction:column; gap:10px; align-items:center;">
+      <div class="footer-years">
+        <span>2026</span>
+        <span class="star">✦</span>
+        <span>2027</span>
+      </div>
+      <div class="footer-text">ثاني أعوامنا معاً... وما زال في العمر الكثير لنعيشه سوياً.</div>
+    </footer>
+  </main>
+
+  <script>
+    const targetDate = new Date('2027-01-01T00:00:00+03:00').getTime();
+
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+    const lockStatusText = document.getElementById('lock-status-text');
+    const unlockNote = document.getElementById('unlock-note');
+    const lockedPlaceholder = document.getElementById('locked-placeholder');
+    const giftLetter = document.getElementById('gift-letter');
+
+    const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minutesEl.textContent = '00';
+        secondsEl.textContent = '00';
+        lockStatusText.textContent = 'فُتحت الرسالة • 2027';
+        unlockNote.textContent = 'أهلاً بعامنا الجديد معاً';
+        lockedPlaceholder.style.display = 'none';
+        giftLetter.style.display = 'block';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = pad(days);
+      hoursEl.textContent = pad(hours);
+      minutesEl.textContent = pad(minutes);
+      secondsEl.textContent = pad(seconds);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // تشغيل وإخفاء مشغل الأغنية
+    const toggleBtn = document.getElementById('toggle-music');
+    const btnText = document.getElementById('btn-music-text');
+    const playerBox = document.getElementById('player-box');
+    const ytIframe = document.getElementById('yt-iframe');
+    const vinyl = document.getElementById('vinyl');
+    const videoUrl = 'https://www.youtube.com/embed/ZpZWKGNl2g8?autoplay=1&rel=0';
+
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = playerBox.classList.contains('open');
+      if (isOpen) {
+        playerBox.classList.remove('open');
+        vinyl.classList.remove('spinning');
+        ytIframe.src = '';
+        btnText.textContent = 'استمع إلى الأغنية';
+      } else {
+        playerBox.classList.add('open');
+        vinyl.classList.add('spinning');
+        ytIframe.src = videoUrl;
+        btnText.textContent = 'إخفاء المشغّل';
+      }
+    });
+  </script>
+</body>
+</html>
